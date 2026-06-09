@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="pt-Br">
   <head>
-    <title>Kauê Siqueira: Mapa de Carreira</title>
+    <title>Amanda Soares: Mapa de Carreira</title>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Mapa de Carreira - Kauê Siqueira" />
-    <meta name="author" content="Kauê Siqueira" />
-    <link rel="shortcut icon" href="assets/images/favicon2.png" />
+    <meta name="description" content="Mapa de Carreira - Amanda Soares" />
+    <meta name="author" content="Amanda Soares" />
+    <link rel="shortcut icon" href="assets/images/favicon_sem_fundo.png" />
     <link
       href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900"
       rel="stylesheet"
@@ -17,10 +17,176 @@
       src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"
     ></script>
     <link id="theme-style" rel="stylesheet" href="assets/css/bootstrap-2.css" />
+
+    <!-- Customização Completa de Cores e Temas -->
+    <style>
+      :root {
+        --bs-danger-text-emphasis: #58151c;
+        --primary-color: #58151c; /* Vinho no modo claro */
+        --body-bg: #f5f5f5;
+        --card-bg: #ffffff;
+        --text-color: #212529;
+        --text-muted: #6c757d;
+        --timeline-line: #58151c;
+        --badge-bg: #6c757d;
+        --badge-text: #ffffff;
+      }
+
+      /* Variáveis para o Modo Escuro (Dark Mode) */
+      body.dark-mode {
+        --body-bg: #121212;
+        --card-bg: #1e1e1e;
+        --text-color: #e0e0e0;
+        --text-muted: #a0a0a0;
+        
+        /* Substituição do Vinho pelo Roxo solicitado */
+        --primary-color: #6f42c1; 
+        --timeline-line: #6f42c1; 
+        
+        --badge-bg: #333333;
+        --badge-text: #e0e0e0;
+      }
+      
+      /* Aplicação das variáveis base do tema */
+      body {
+        background-color: var(--body-bg) !important;
+        color: var(--text-color) !important;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .resume-wrapper-inner {
+        background-color: var(--card-bg) !important;
+        color: var(--text-color) !important;
+        transition: background-color 0.3s ease;
+      }
+
+      /* Ajustes de texto para o modo escuro */
+      body.dark-mode p, 
+      body.dark-mode li, 
+      body.dark-mode .resume-degree-org {
+        color: var(--text-muted) !important;
+      }
+      
+      body.dark-mode b, 
+      body.dark-mode strong,
+      body.dark-mode .resume-lang-name,
+      body.dark-mode .resume-degree {
+        color: #ffffff !important;
+      }
+
+      /* Cabeçalho do Currículo (Muda de cor dinamicamente com transição) */
+      .resume-header {
+        background-color: var(--primary-color) !important;
+        transition: background-color 0.3s ease;
+      }
+
+      .resume-header .title {
+        color: rgba(255, 255, 255, 0.85) !important;
+      }
+      
+      /* Links e Ícones Gerais do Corpo */
+      a.text-link, .resume-wrapper .text-link {
+        color: var(--primary-color) !important;
+      }
+      body.dark-mode a.text-link, body.dark-mode .resume-wrapper .text-link {
+        color: #a370f7 !important; /* Roxo claro acessível para links no escuro */
+      }
+      
+      /* Botão de Download do CV */
+      .resume-wrapper .btn, .resume-wrapper .btn:link {
+        background-color: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
+        color: #fff !important;
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+      }
+      .resume-wrapper .btn:hover {
+        background-color: #3d0e13 !important;
+        border-color: #3d0e13 !important;
+      }
+      body.dark-mode .resume-wrapper .btn:hover {
+        background-color: #512da8 !important; /* Roxo mais denso no hover do dark mode */
+        border-color: #512da8 !important;
+      }
+      
+      /* Linhas de títulos das seções */
+      .resume-section-title {
+        border-bottom: 2px solid var(--timeline-line) !important;
+        color: var(--timeline-line) !important;
+        transition: color 0.3s ease, border-color 0.3s ease;
+      }
+      
+      /* Estrutura da Linha do Tempo (Timeline) */
+      .resume-timeline::before {
+        background-color: var(--timeline-line) !important;
+        transition: background-color 0.3s ease;
+      }
+      .resume-timeline-item::before {
+        border-color: var(--timeline-line) !important;
+        transition: border-color 0.3s ease;
+      }
+      .resume-timeline-item-header .resume-position-title {
+        color: var(--timeline-line) !important;
+        transition: color 0.3s ease;
+      }
+
+      /* Badges e Tags */
+      .badge.bg-secondary, .badge-light {
+        background-color: var(--badge-bg) !important;
+        color: var(--badge-text) !important;
+      }
+
+      /* Ajuste dos ícones pequenos das redes sociais internos do cabeçalho */
+      body.dark-mode .fa-container i {
+        color: #6f42c1 !important;
+        transition: color 0.3s ease;
+      }
+
+      /* Estilização do Botão Flutuante Lateral */
+      .btn-theme-toggle {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 9999;
+        width: 50px;
+        height: 50px;
+        background-color: var(--primary-color);
+        color: #ffffff;
+        border: 2px solid #ffffff;
+        border-radius: 50%;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+      }
+
+      .btn-theme-toggle:hover {
+        background-color: #3d0e13;
+        transform: translateY(-50%) scale(1.1);
+      }
+
+      body.dark-mode .btn-theme-toggle {
+        background-color: #f1c40f; /* Botão amarelo simulando o Sol no tema escuro */
+        color: #121212;
+        border-color: #121212;
+      }
+      body.dark-mode .btn-theme-toggle:hover {
+        background-color: #d4ac0d;
+      }
+    </style>
   </head>
   <body>
+
+    <!-- Botão Lateral de Alternância de Tema -->
+    <button id="themeToggle" class="btn-theme-toggle" aria-label="Alternar tema">
+      <i class="fas fa-moon"></i>
+    </button>
+
     <article class="resume-wrapper text-center position-relative">
-      <div class="resume-wrapper-inner mx-auto text-start bg-white shadow-lg">
+      <div class="resume-wrapper-inner mx-auto text-start shadow-lg">
         <header class="resume-header pt-4 pt-md-0">
           <div class="row">
             <div
@@ -28,8 +194,8 @@
             >
               <img
                 class="picture"
-                src="assets/images/KAUE DANTAS_2.jpg"
-                alt="Kauê Siqueira"
+                src="assets/images/soares_proa.jpeg"
+                alt="Amanda Soares"
               />
             </div>
             <div class="col">
@@ -38,30 +204,26 @@
               >
                 <div class="primary-info col-auto">
                   <h1 class="name mt-0 mb-1 text-white text-uppercase">
-                    Kauê Siqueira
+                    Amanda Soares
                   </h1>
-                  <div class="title mb-3">Full-Stack Developer</div>
+                  <div class="title mb-3">Full-Stack Developer Focus</div>
                   <ul class="list-unstyled">
                     <li class="mb-2">
-                      <a class="text-link" style="text-decoration: none">
+                      <a class="text-link" style="text-decoration: none; color: #ffffff !important;" href="mailto:amanda.da.silva2815@gmail.com">
                         <i
                           class="far fa-envelope fa-fw me-2"
                           data-fa-transform="grow-3"
-                        ></i
-                        >siqueiraprogrammer@gmail.com
+                          style="color: #ffffff !important;"
+                        ></i>amanda.da.silva2815@gmail.com
                       </a>
                     </li>
                     <li class="mb-2">
-                      <a
-                        class="text-link"
-                        href="https://kauesiqueira54.github.io/Portfolio/"
-                        target="_blank"
-                      >
+                      <a class="text-link" style="text-decoration: none; color: #ffffff !important;" href="tel:11951685172">
                         <i
-                          class="fas fa-globe fa-fw me-2"
+                          class="fas fa-phone fa-fw me-2"
                           data-fa-transform="grow-3"
-                        ></i
-                        >kauesiqueira54.github.io/Portfolio
+                          style="color: #ffffff !important;"
+                        ></i>11 95168 - 5172
                       </a>
                     </li>
                   </ul>
@@ -71,23 +233,25 @@
                     <li class="mb-3">
                       <a
                         class="text-link"
-                        href="https://www.linkedin.com/in/kauesiqueiradev/"
+                        href="https://www.linkedin.com/in/amanda-soares-da-silva/"
                         target="_blank"
+                        style="color: #ffffff !important;"
                       >
                         <span class="fa-container text-center me-2"
-                          ><i class="fab fa-linkedin-in fa-fw"></i></span
-                        >linkedin.com/in/kauesiqueiradev/
+                          ><i class="fab fa-linkedin-in fa-fw" style="color: #58151c !important;"></i></span
+                        >linkedin.com/in/amanda-soares-da-silva/
                       </a>
                     </li>
                     <li class="mb-3">
                       <a
                         class="text-link"
-                        href="https://github.com/KaueSiqueira54"
+                        href="https://github.com/Alexyycb"
                         target="_blank"
+                        style="color: #ffffff !important;"
                       >
                         <span class="fa-container text-center me-2"
-                          ><i class="fab fa-github-alt fa-fw"></i></span
-                        >github.com/KaueSiqueira54
+                          ><i class="fab fa-github-alt fa-fw" style="color: #58151c !important;"></i></span
+                        >github.com/Alexyycb
                       </a>
                     </li>
                   </ul>
@@ -106,22 +270,11 @@
             </h2>
             <div class="resume-section-content">
               <p class="mb-0">
-                Apaixonado por tecnologia desde o meu primeiro
-                <b><em>"Hello World"</em></b> em <b>Python</b>, venho
-                construindo minha base no <b>desenvolvimento Web</b> com foco no
-                desenvolvimento <b>Front-end</b>. Tenho experiência com
-                <b>HTML, CSS e JavaScript</b>, e estou aprofundando meus
-                conhecimentos em <b>Javascript, React, MySQL e Java.</b> Concluí
-                bootcamps na DIO
-                <b>(Santander Front-End, Backend com Java, Python AI)</b> e
-                cursei <b>Jogos Digitais (técnico)</b> na Fatec e
-                <b>Informática com Administração (técnico).</b> Atualmente tenho
-                planos de ingressar em <b>ADS ou TI</b> para me tornar um
-                desenvolvedor <b>Full-Stack</b> completo.
+                Desenvolvedora de software com experiência prática na atuação como Product Owner, unindo visão estratégica de produto e entrega técnica. Trabalho ativamente no desenvolvimento de aplicações Web utilizando <b>HTML, CSS, React e JavaScript</b>, além de construir fundação sólida em lógica de programação e modelagem de dados com <b>MySQL e Java</b>. Meu objetivo profissional está estruturado no crescimento contínuo técnica e analiticamente no ecossistema Full-Stack, progredindo de forma consistente até posições de liderança como Tech Lead.
               </p>
               <a
                 class="btn mt-3"
-                href="assets/about/Curriculo_Kaue-new.pdf"
+                href="assets/about/Curriculo - Amanda Soares da Silva .pdf"
                 target="_blank"
                 >Baixar o meu CV</a
               >
@@ -138,7 +291,6 @@
                 </h2>
                 <div class="resume-section-content">
                   <div class="resume-timeline position-relative">
-                    <!-- ETAPA 1 -->
                     <article
                       class="resume-timeline-item position-relative pb-5"
                     >
@@ -147,98 +299,58 @@
                           <h3
                             class="resume-position-title font-weight-bold mb-1"
                           >
-                            Desenvolvedor Front-end Júnior
+                            Product Owner & Transição Full-Stack
                           </h3>
                           <div class="resume-position-time ms-auto">
-                            Agora → 1 ano
+                            Agora → 2027
                           </div>
                         </div>
                       </div>
                       <div class="resume-timeline-item-desc">
                         <p>
-                          Este é o meu ponto de partida. Já possuo base sólida
-                          em HTML e CSS, e agora o foco é dominar o JavaScript
-                          moderno a fundo — eventos, manipulação do DOM,
-                          requisições assíncronas (Promises, async/await) e o
-                          ecossistema ES6+. Também é o momento de
-                          profissionalizar o uso do Git e publicar projetos
-                          autorais no GitHub para construir um portfólio de
-                          destaque. Conquistar o primeiro estágio é a meta desta
-                          fase.
+                          Momento focado em conectar a bagagem de negócio adquirida na gestão de produtos com a engenharia de software prática. A meta central é consolidar a manipulação de interfaces dinâmicas no ecossistema de Front-End e iniciar o desenvolvimento e consumo de microsserviços.
                         </p>
                         <h4
                           class="resume-timeline-item-desc-heading font-weight-bold"
                         >
-                          Soft Skills necessárias:
+                          Competências necessárias para consolidar esta etapa:
                         </h4>
                         <ul>
                           <li>
-                            Curiosidade e autodidatismo — saber aprender sozinho
-                            com documentações e tutoriais
+                            <b>Hard Skills:</b> JavaScript assíncrono (Promises, Async/Await), manipulação de DOM e componentização avançada com React.js.
                           </li>
                           <li>
-                            Atenção a detalhes — código limpo, organizado e bem
-                            comentado
+                            <b>Hard Skills:</b> Modelagem de dados e escrita de queries relacionais estruturadas in MySQL.
                           </li>
                           <li>
-                            Comunicação — saber pedir ajuda e trabalhar em
-                            equipe
-                          </li>
-                          <li>
-                            Resiliência — lidar com erros e bugs sem desanimar
+                            <b>Soft Skills:</b> Autogerenciamento, priorização de tarefas técnicas (Backlog) e capacidade analítica orientada à resolução de problemas de lógica.
                           </li>
                         </ul>
                         <h4
                           class="resume-timeline-item-desc-heading font-weight-bold"
                         >
-                          Roadmap de Aprendizado:
+                          Foco de Estudo:
                         </h4>
                         <ul class="list-inline">
                           <li class="list-inline-item">
                             <span class="badge bg-secondary badge-pill"
-                              >Figma + UI/UX</span
+                              >HTML5 / CSS3 / JS ES6+</span
                             >
                           </li>
                           <li class="list-inline-item">
                             <span class="badge bg-secondary badge-pill"
-                              >JavaScript ES6+</span
+                              >React.js</span
                             >
                           </li>
                           <li class="list-inline-item">
                             <span class="badge bg-secondary badge-pill"
-                              >DOM Manipulation</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >Async/Await</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >Fetch API / REST</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >CSS Grid & Flexbox</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >Git & GitHub</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >React (base)</span
+                              >MySQL Relacional</span
                             >
                           </li>
                         </ul>
                       </div>
                     </article>
 
-                    <!-- ETAPA 2 -->
                     <article
                       class="resume-timeline-item position-relative pb-5"
                     >
@@ -247,143 +359,42 @@
                           <h3
                             class="resume-position-title font-weight-bold mb-1"
                           >
-                            Desenvolvedor Front-end Pleno
+                            Desenvolvedora Full-Stack Júnior / Plena
                           </h3>
                           <div class="resume-position-time ms-auto">
-                            1 → 3 anos
+                            2027 → 3 Anos
                           </div>
                         </div>
                       </div>
                       <div class="resume-timeline-item-desc">
                         <p>
-                          Com a base de JavaScript sólida, o próximo passo é
-                          dominar TypeScript e se aprofundar em um framework
-                          moderno — React com Next.js é a escolha mais
-                          estratégica pelo mercado, mas ter contato com Vue.js
-                          ou Angular agrega muito. Nesta fase também entram
-                          testes automatizados, consumo de APIs reais e boas
-                          práticas de performance e acessibilidade. É o momento
-                          de virar um desenvolvedor confiante e produtivo.
+                          Atuação direta in ambiente corporativo, assumindo autonomia técnica no desenvolvimento Back-End estável e escalável. A visão de produto prévia atua como diferencial competitivo para mapear e traduzir regras de negócio complexas in arquitetura de código limpa.
                         </p>
                         <h4
                           class="resume-timeline-item-desc-heading font-weight-bold"
                         >
-                          Soft Skills necessárias:
+                          Competências necessárias para consolidar esta etapa:
                         </h4>
                         <ul>
                           <li>
-                            Proatividade — antecipar problemas e propor soluções
+                            <b>Hard Skills:</b> Programação Orientada a Objetos (POO) estruturada com Java e desenvolvimento de APIs REST estáveis utilizando o framework Spring Boot.
                           </li>
                           <li>
-                            Pensamento crítico — questionar requisitos e
-                            decisões técnicas
+                            <b>Hard Skills:</b> Domínio em versionamento de código avançado (Git Branching Strategies, Pull Requests) e testes unitários.
                           </li>
                           <li>
-                            Gestão do tempo — equilibrar estudos, faculdade e
-                            trabalho
-                          </li>
-                          <li>
-                            Visão de produto — entender o impacto do front-end
-                            no usuário final
+                            <b>Soft Skills:</b> Comunicação assertiva em equipes multidisciplinares (Devs, Design, QA), adaptabilidade e colaboração activa em metodologias ágeis.
                           </li>
                         </ul>
                         <h4
                           class="resume-timeline-item-desc-heading font-weight-bold"
                         >
-                          Roadmap de Aprendizado:
+                          Foco de Estudo:
                         </h4>
                         <ul class="list-inline">
                           <li class="list-inline-item">
                             <span class="badge bg-secondary badge-pill"
-                              >TypeScript</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >React + Hooks</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >Next.js</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >Vue.js</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >Testes (Jest)</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >Tailwind CSS</span
-                            >
-                          </li>
-                        </ul>
-                      </div>
-                    </article>
-
-                    <!-- ETAPA 3 -->
-                    <article
-                      class="resume-timeline-item position-relative pb-5"
-                    >
-                      <div class="resume-timeline-item-header mb-2">
-                        <div class="d-flex flex-column flex-md-row">
-                          <h3
-                            class="resume-position-title font-weight-bold mb-1"
-                          >
-                            Desenvolvedor Full-Stack
-                          </h3>
-                          <div class="resume-position-time ms-auto">
-                            3 → 5 anos
-                          </div>
-                        </div>
-                      </div>
-                      <div class="resume-timeline-item-desc">
-                        <p>
-                          Com uma base de Front-end sólida, é hora de expandir
-                          para o Back-end: criar APIs RESTful, integrar com
-                          banco de dados MySQL/PostgreSQL, autenticação (JWT) e
-                          entender arquitetura de serviços. A combinação de um
-                          Front-end forte com Back-end consistente faz um
-                          desenvolvedor Full-Stack completo.
-                        </p>
-                        <h4
-                          class="resume-timeline-item-desc-heading font-weight-bold"
-                        >
-                          Soft Skills necessárias:
-                        </h4>
-                        <ul>
-                          <li>
-                            Visão sistêmica — entender o projeto como um todo,
-                            do banco ao usuário
-                          </li>
-                          <li>
-                            Autonomia — conseguir tocar uma feature do início ao
-                            fim
-                          </li>
-                          <li>
-                            Colaboração — trabalhar bem com designers, PMs e
-                            outros devs
-                          </li>
-                          <li>
-                            Organização — documentar, versionar e manter código
-                            legível
-                          </li>
-                        </ul>
-                        <h4
-                          class="resume-timeline-item-desc-heading font-weight-bold"
-                        >
-                          Roadmap de Aprendizado:
-                        </h4>
-                        <ul class="list-inline">
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >Java + Spring Boot</span
+                              >Java & Spring Boot</span
                             >
                           </li>
                           <li class="list-inline-item">
@@ -393,41 +404,80 @@
                           </li>
                           <li class="list-inline-item">
                             <span class="badge bg-secondary badge-pill"
-                              >MySQL / PostgreSQL</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >JWT / Auth</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >Docker</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >CI/CD</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >Node.js</span
+                              >Estruturas de Dados / Git Avançado</span
                             >
                           </li>
                         </ul>
                       </div>
                     </article>
 
-                    <!-- ETAPA 4 -->
+                    <article
+                      class="resume-timeline-item position-relative pb-5"
+                    >
+                      <div class="resume-timeline-item-header mb-2">
+                        <div class="d-flex flex-column flex-md-row">
+                          <h3
+                            class="resume-position-title font-weight-bold mb-1"
+                          >
+                            Engenheira Full-Stack Sênior
+                          </h3>
+                          <div class="resume-position-time ms-auto">
+                            3 → 5 anos
+                          </div>
+                        </div>
+                      </div>
+                      <div class="resume-timeline-item-desc">
+                        <p>
+                          Responsabilidade pelo desenho técnico e sustentabilidade de sistemas distribuídos e de alta disponibilidade. O foco nesta maturidade profissional desloca-se da escrita de código isolado para o planejamento estratégico de infraestrutura moderna em nuvem.
+                        </p>
+                        <h4
+                          class="resume-timeline-item-desc-heading font-weight-bold"
+                        >
+                          Competências necessárias para consolidar esta etapa:
+                        </h4>
+                        <ul>
+                          <li>
+                            <b>Hard Skills:</b> Desenho de arquitetura baseada em microsserviços, conteinerização de ambientes (Docker) e orquestração de deploys estáveis.
+                          </li>
+                          <li>
+                            <b>Hard Skills:</b> Implementação prática de rotinas de CI/CD, gerenciamento de mensageria e integração com bancos de dados não-relacionais (NoSQL).
+                          </li>
+                          <li>
+                            <b>Soft Skills:</b> Resolução de problemas complexos sob pressão, tomada de decisão técnica fundamentada e capacidade de realizar code reviews com foco na mentoria de pares.
+                          </li>
+                        </ul>
+                        <h4
+                          class="resume-timeline-item-desc-heading font-weight-bold"
+                        >
+                          Foco de Estudo:
+                        </h4>
+                        <ul class="list-inline">
+                          <li class="list-inline-item">
+                            <span class="badge bg-secondary badge-pill"
+                              >Cloud Computing (AWS/Azure)</span
+                            >
+                          </li>
+                          <li class="list-inline-item">
+                            <span class="badge bg-secondary badge-pill"
+                              >Docker / Kubernetes</span
+                            >
+                          </li>
+                          <li class="list-inline-item">
+                            <span class="badge bg-secondary badge-pill"
+                              >Pipelines CI/CD & NoSQL</span
+                            >
+                          </li>
+                        </ul>
+                      </div>
+                    </article>
+
                     <article class="resume-timeline-item position-relative">
                       <div class="resume-timeline-item-header mb-2">
                         <div class="d-flex flex-column flex-md-row">
                           <h3
                             class="resume-position-title font-weight-bold mb-1"
                           >
-                            Dev Sênior / Tech Lead
+                            Tech Lead
                           </h3>
                           <div class="resume-position-time ms-auto">
                             5+ anos
@@ -436,71 +486,40 @@
                       </div>
                       <div class="resume-timeline-item-desc">
                         <p>
-                          O destino final desta jornada é se tornar uma
-                          referência técnica — alguém que não só codifica, mas
-                          arquiteta soluções, toma decisões técnicas, lidera
-                          times e mentora outros desenvolvedores. Com a
-                          graduação em ADS e anos de experiência prática
-                          acumulada, o objetivo é atuar como Tech Lead ou
-                          Arquiteto de Software, contribuindo para projetos de
-                          impacto real.
+                          Liderança técnica e direcionamento estratégico do time de desenvolvimento. Esta posição consolida o ciclo de carreira unindo a governança técnica avançada com a visão de viabilidade de negócio desenhada desde as experiências iniciais como Product Owner.
                         </p>
                         <h4
                           class="resume-timeline-item-desc-heading font-weight-bold"
                         >
-                          Soft Skills necessárias:
+                          Competências necessárias para consolidar esta etapa:
                         </h4>
                         <ul>
                           <li>
-                            Liderança — guiar e motivar times de desenvolvimento
+                            <b>Hard Skills:</b> System Design avançado, definição e governança de stacks tecnológicas corporativas, mitigação de débitos técnicos e segurança de dados.
                           </li>
                           <li>
-                            Comunicação técnica — explicar conceitos complexos
-                            de forma clara
-                          </li>
-                          <li>
-                            Mentoria — ajudar desenvolvedores juniores a
-                            crescerem
-                          </li>
-                          <li>
-                            Visão estratégica — alinhar tecnologia com objetivos
-                            de negócio
+                            <b>Soft Skills:</b> Liderança inspiradora, gestão de conflitos, mentoria activa para aceleração técnica de engenheiros juniores/plenos e tradução de demandas de negócios com Stakeholders.
                           </li>
                         </ul>
                         <h4
                           class="resume-timeline-item-desc-heading font-weight-bold"
                         >
-                          Roadmap de Aprendizado:
+                          Foco de Estudo:
                         </h4>
                         <ul class="list-inline">
                           <li class="list-inline-item">
                             <span class="badge bg-secondary badge-pill"
-                              >Arquitetura de Software</span
+                              >Gestão e Desenvolvimento de Pessoas</span
                             >
                           </li>
                           <li class="list-inline-item">
                             <span class="badge bg-secondary badge-pill"
-                              >Design Patterns</span
+                              >Advanced System Design</span
                             >
                           </li>
                           <li class="list-inline-item">
                             <span class="badge bg-secondary badge-pill"
-                              >Cloud</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >Microserviços</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >Gestão de Times</span
-                            >
-                          </li>
-                          <li class="list-inline-item">
-                            <span class="badge bg-secondary badge-pill"
-                              >Scrum / Agile</span
+                              >Cultura DevOps / SRE</span
                             >
                           </li>
                         </ul>
@@ -512,68 +531,100 @@
             </div>
 
             <div class="col-lg-3">
-              <!-- SKILLS -->
               <section class="resume-section skills-section mb-5">
                 <h2
                   class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3"
                 >
                   Hard Skills
                 </h2>
-                <p
-                  id="github-skills-subtitle"
-                  style="font-size: 0.8rem; color: #888"
-                >
-                  ⏳ Carregando dados do GitHub...
-                </p>
+                
                 <div class="resume-section-content">
                   <div class="resume-skill-item">
                     <h4 class="resume-skills-cat font-weight-bold">
-                      Linguagens
-                      <small
-                        style="
-                          font-size: 0.7rem;
-                          font-weight: normal;
-                          color: #aaa;
-                        "
-                        >(via GitHub)</small
-                      >
+                      Linguagens e Frameworks
                     </h4>
-                    <ul id="github-lang-bars" class="list-unstyled mb-4">
+                    <ul class="list-unstyled mb-4">
+                      
                       <li class="mb-2">
-                        <div class="resume-skill-name" style="color: #aaa">
-                          Carregando...
+                        <div class="resume-skill-name d-flex justify-content-between">
+                          <span>HTML</span>
+                          <small style="color:#aaa;font-size:0.72rem;">85%</small>
                         </div>
-                        <div class="progress resume-progress">
-                          <div
-                            class="progress-bar theme-progress-bar-dark"
-                            role="progressbar"
-                            style="width: 0%"
-                            aria-valuenow="0"
-                            aria-valuemin="0"
-                            aria-valuemax="100"
-                          ></div>
+                        <div class="progress resume-progress" style="height: 5px;">
+                          <div class="progress-bar" role="progressbar" style="width: 85%; background-color: #e34c26;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
                       </li>
+
+                      <li class="mb-2">
+                        <div class="resume-skill-name d-flex justify-content-between">
+                          <span>React</span>
+                          <small style="color:#aaa;font-size:0.72rem;">80%</small>
+                        </div>
+                        <div class="progress resume-progress" style="height: 5px;">
+                          <div class="progress-bar" role="progressbar" style="width: 80%; background-color: #61dafb;" aria-valuenow="22" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                      </li>
+
+                      <li class="mb-2">
+                        <div class="resume-skill-name d-flex justify-content-between">
+                          <span>CSS</span>
+                          <small style="color:#aaa;font-size:0.72rem;">70%</small>
+                        </div>
+                        <div class="progress resume-progress" style="height: 5px;">
+                          <div class="progress-bar" role="progressbar" style="width: 70%; background-color: #264de4;" aria-valuenow="19" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                      </li>
+
+                      <li class="mb-2">
+                        <div class="resume-skill-name d-flex justify-content-between">
+                          <span>Java</span>
+                          <small style="color:#aaa;font-size:0.72rem;">30%</small>
+                        </div>
+                        <div class="progress resume-progress" style="height: 5px;">
+                          <div class="progress-bar" role="progressbar" style="width: 30%; background-color: #b07219;" aria-valuenow="18" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                      </li>
+
+                      <li class="mb-2">
+                        <div class="resume-skill-name d-flex justify-content-between">
+                          <span>JavaScript</span>
+                          <small style="color:#aaa;font-size:0.72rem;">20%</small>
+                        </div>
+                        <div class="progress resume-progress" style="height: 5px;">
+                          <div class="progress-bar" role="progressbar" style="width: 20%; background-color: #e8c84a;" aria-valuenow="9" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                      </li>
+
+                      <li class="mb-2">
+                        <div class="resume-skill-name d-flex justify-content-between">
+                          <span>Electron.js</span>
+                          <small style="color:#aaa;font-size:0.72rem;">7%</small>
+                        </div>
+                        <div class="progress resume-progress" style="height: 5px;">
+                          <div class="progress-bar" role="progressbar" style="width: 7%; background-color: #333333;" aria-valuenow="7" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                      </li>
+
                     </ul>
                   </div>
+                  
                   <div class="resume-skill-item">
                     <h4 class="resume-skills-cat font-weight-bold">Outras</h4>
                     <ul class="list-inline">
                       <li class="list-inline-item">
-                        <span class="badge badge-light">Git</span>
+                        <span class="badge badge-light">Git & GitHub</span>
                       </li>
                       <li class="list-inline-item">
-                        <span class="badge badge-light">Github Pages</span>
+                        <span class="badge badge-light">Linux</span>
                       </li>
                       <li class="list-inline-item">
-                        <span class="badge badge-light">Figma</span>
+                        <span class="badge badge-light">MySQL</span>
                       </li>
                     </ul>
                   </div>
                 </div>
               </section>
 
-              <!-- IDIOMAS -->
               <section class="resume-section language-section mb-5">
                 <h2
                   class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3"
@@ -595,14 +646,13 @@
                         >Inglês</span
                       >
                       <small class="text-muted font-weight-normal"
-                        >(Técnico — TOEIC 460)</small
+                        >(Básico)</small
                       >
                     </li>
                   </ul>
                 </div>
               </section>
 
-              <!-- EDUCAÇÃO -->
               <section class="resume-section education-section mb-5">
                 <h2
                   class="resume-section-title text-uppercase font-weight-bold pb-3 mb-3"
@@ -613,26 +663,18 @@
                   <ul class="list-unstyled resume-education-list">
                     <li class="mb-3">
                       <div class="resume-degree font-weight-bold">
-                        ADS ou T.I.
+                        Ciências da Computação
                       </div>
                       <div class="resume-degree-org text-muted">
-                        Próxima Graduação (Vestibular)
+                        Unicamp (Foco Vestibular 2027)
                       </div>
                     </li>
                     <li class="mb-3">
                       <div class="resume-degree font-weight-bold">
-                        Técnico em Informática e ADM
+                        Lógica de Programação
                       </div>
                       <div class="resume-degree-org text-muted">
-                        Corol Company — 2023
-                      </div>
-                    </li>
-                    <li class="mb-3">
-                      <div class="resume-degree font-weight-bold">
-                        Técnico em Jogos Digitais
-                      </div>
-                      <div class="resume-degree-org text-muted">
-                        Fatec Carapícuiba — 2021
+                        Dev Dojo Academy
                       </div>
                     </li>
                   </ul>
@@ -644,186 +686,23 @@
       </div>
     </article>
 
+    <!-- JavaScript para alternar os ícones e aplicar o Dark Mode -->
     <script>
-      (async function () {
-        const GITHUB_USER = "KaueSiqueira54";
-        const CACHE_KEY = "gh_langs_v2"; // versão nova para invalidar cache antigo
-        const CACHE_TTL = 6 * 60 * 60 * 1000;
-
-        const IGNORE_LANGS = new Set([
-          "Markdown",
-          "YAML",
-          "JSON",
-          "TOML",
-          "Shell",
-          "Batchfile",
-          "Makefile",
-          "Dockerfile",
-          "Text",
-          "EJS",
-          "Handlebars",
-          "Liquid",
-        ]);
-
-        const DISPLAY_NAMES = {
-          HTML: "HTML",
-          CSS: "CSS",
-          JavaScript: "JavaScript",
-          TypeScript: "TypeScript",
-          Java: "Java",
-          Python: "Python",
-          SCSS: "SASS/SCSS",
-          "Jupyter Notebook": "Jupyter/Python",
-        };
-
-        const LANG_COLORS = {
-          HTML: "#e34c26",
-          CSS: "#264de4",
-          JavaScript: "#e8c84a",
-          TypeScript: "#3178c6",
-          Java: "#b07219",
-          Python: "#3572A5",
-          SCSS: "#c6538c",
-          "Jupyter Notebook": "#DA5B0B",
-        };
-
-        const barsContainer = document.getElementById("github-lang-bars");
-        const subtitle = document.getElementById("github-skills-subtitle");
-
-        function readCache() {
-          try {
-            const raw = localStorage.getItem(CACHE_KEY);
-            if (!raw) return null;
-            const { ts, data } = JSON.parse(raw);
-            if (Date.now() - ts < CACHE_TTL) return data;
-          } catch (_) {}
-          return null;
+      document.getElementById('themeToggle').addEventListener('click', function() {
+        // Alterna a classe dark-mode no body do documento
+        document.body.classList.toggle('dark-mode');
+        
+        // Verifica se o modo escuro está ativo para atualizar o ícone do botão
+        const isDarkMode = document.body.classList.contains('dark-mode');
+        
+        if (isDarkMode) {
+          this.setAttribute('data-theme', 'sun');
+          this.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+          this.setAttribute('data-theme', 'moon');
+          this.innerHTML = '<i class="fas fa-moon"></i>';
         }
-        function writeCache(data) {
-          try {
-            localStorage.setItem(
-              CACHE_KEY,
-              JSON.stringify({ ts: Date.now(), data }),
-            );
-          } catch (_) {}
-        }
-
-        function renderBars(langCounts, totalRepos, fromCache) {
-          const sorted = Object.entries(langCounts)
-            .sort((a, b) => b[1] - a[1])
-            .slice(0, 7);
-
-          if (sorted.length === 0) throw new Error("sem dados");
-
-          const maxCount = sorted[0][1];
-          barsContainer.innerHTML = "";
-
-          for (const [lang, count] of sorted) {
-            // Barra proporcional à linguagem mais usada (visual)
-            const barPct = Math.round((count / maxCount) * 92);
-            // Percentagem real em relação ao total de repos (label)
-            const repoPct = Math.round((count / totalRepos) * 100);
-            const displayName = DISPLAY_NAMES[lang] || lang;
-            const color = LANG_COLORS[lang] || "#6c757d";
-
-            const li = document.createElement("li");
-            li.className = "mb-2";
-            li.innerHTML = `
-            <div class="resume-skill-name d-flex justify-content-between">
-              <span>${displayName}</span>
-              <small style="color:#aaa;font-size:0.72rem;">${repoPct}% dos repositórios</small>
-            </div>
-            <div class="progress resume-progress" title="${repoPct}% dos repositórios usam ${displayName}">
-              <div class="progress-bar theme-progress-bar-dark" role="progressbar"
-                style="width:${barPct}%;background-color:${color}!important;transition:width 1s ease;"
-                aria-valuenow="${barPct}" aria-valuemin="0" aria-valuemax="100">
-              </div>
-            </div>`;
-            barsContainer.appendChild(li);
-          }
-
-          const cacheNote = fromCache
-            ? '<small style="color:#bbb;">(atualiza em 6h)</small>'
-            : '<small style="color:#bbb;">atualizado agora</small>';
-
-          subtitle.innerHTML = `📊 Baseado em <strong>${totalRepos} repositórios</strong>
-          · <a href="https://github.com/${GITHUB_USER}" target="_blank" style="color:inherit;">@${GITHUB_USER}</a>
-          · ${cacheNote}`;
-        }
-
-        function renderFallback(reason) {
-          console.warn("GitHub skills —", reason);
-          subtitle.textContent =
-            "⚠️ GitHub indisponível. Exibindo valores estimados.";
-          const fallback = [
-            { name: "HTML", pct: 88, color: "#e34c26" },
-            { name: "CSS", pct: 80, color: "#264de4" },
-            { name: "JavaScript", pct: 58, color: "#e8c84a" },
-            { name: "Java", pct: 32, color: "#b07219" },
-            { name: "Python", pct: 28, color: "#3572A5" },
-          ];
-          barsContainer.innerHTML = fallback
-            .map(
-              (s) => `
-          <li class="mb-2">
-            <div class="resume-skill-name d-flex justify-content-between">
-              <span>${s.name}</span>
-              <small style="color:#aaa;font-size:0.72rem;">~${s.pct}%</small>
-            </div>
-            <div class="progress resume-progress">
-              <div class="progress-bar theme-progress-bar-dark" role="progressbar"
-                style="width:${s.pct}%;background-color:${s.color}!important;"
-                aria-valuenow="${s.pct}" aria-valuemin="0" aria-valuemax="100">
-              </div>
-            </div>
-          </li>`,
-            )
-            .join("");
-        }
-
-        async function fetchRepos() {
-          const TARGET = encodeURIComponent(
-            `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`,
-          );
-          const PROXIES = [
-            `https://corsproxy.io/?url=${TARGET}`,
-            `https://api.allorigins.win/raw?url=${TARGET}`,
-          ];
-          for (const url of PROXIES) {
-            try {
-              const res = await fetch(url, {
-                signal: AbortSignal.timeout(8000),
-              });
-              if (!res.ok) continue;
-              const data = await res.json();
-              if (Array.isArray(data)) return data;
-            } catch (_) {}
-          }
-          throw new Error("proxy indisponível");
-        }
-
-        try {
-          const cached = readCache();
-          if (cached) {
-            renderBars(cached.langCounts, cached.totalRepos, true);
-            return;
-          }
-
-          const repos = await fetchRepos();
-
-          const langCounts = {};
-          for (const repo of repos) {
-            const lang = repo.language;
-            if (!lang || IGNORE_LANGS.has(lang)) continue;
-            langCounts[lang] = (langCounts[lang] || 0) + 1;
-          }
-
-          writeCache({ langCounts, totalRepos: repos.length });
-          renderBars(langCounts, repos.length, false);
-        } catch (err) {
-          renderFallback(err.message);
-        }
-      })();
+      });
     </script>
   </body>
 </html>
