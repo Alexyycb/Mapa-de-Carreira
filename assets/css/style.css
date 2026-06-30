@@ -1,0 +1,503 @@
+/* =====================================
+   VARIÁVEIS
+===================================== */
+:root {
+    --bs-danger-text-emphasis: #58151c;
+    --primary-color: #58151c;
+
+    --body-bg: #f5f5f5;
+    --card-bg: #ffffff;
+    --text-color: #212529;
+    --text-muted: #6c757d;
+    --timeline-line: #58151c;
+
+    --badge-bg: #6c757d;
+    --badge-text: #ffffff;
+
+    --heading-color: #212529;
+}
+
+/* DARK MODE */
+body.dark-mode {
+    --body-bg: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --heading-color: #ffffff;
+
+    --primary-color: #6f42c1;
+    --timeline-line: #6f42c1;
+
+    --badge-bg: #333333;
+    --badge-text: #e0e0e0;
+}
+
+/* =====================================
+   BASE
+===================================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--body-bg) !important;
+    color: var(--text-color) !important;
+    transition: all 0.3s ease;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.resume-wrapper-inner {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+}
+
+/* Apenas desktop */
+.resume-picture-holder {
+    padding-left: 30px;
+}
+
+/* =====================================
+   TEXTOS
+===================================== */
+h1, h2, h3, h4, h5, h6,
+.resume-timeline-item-desc-heading {
+    color: var(--heading-color) !important;
+}
+
+p, li, span, div {
+    color: var(--text-color);
+}
+
+.text-muted,
+.resume-degree-org {
+    color: var(--text-muted) !important;
+}
+
+body.dark-mode b,
+body.dark-mode strong,
+body.dark-mode .resume-lang-name,
+body.dark-mode .resume-degree {
+    color: #fff !important;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+.resume-header {
+    background-color: var(--primary-color) !important;
+    position: relative;
+}
+
+.resume-header .title {
+    color: rgba(255,255,255,0.85) !important;
+}
+
+/* LINKS */
+.text-link {
+    text-decoration: none !important;
+}
+
+.link-text {
+    color: white;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.text-link:hover .link-text {
+    border-bottom: 2px solid currentColor;
+}
+
+/* =====================================
+   BOTÃO CV
+===================================== */
+.resume-wrapper .btn {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: #fff !important;
+}
+
+.resume-wrapper .btn:hover {
+    background-color: #3d0e13 !important;
+    border-color: #3d0e13 !important;
+}
+
+body.dark-mode .resume-wrapper .btn:hover {
+    background-color: #512da8 !important;
+}
+
+/* =====================================
+   TIMELINE
+===================================== */
+.resume-section-title {
+    border-bottom: 2px solid var(--timeline-line) !important;
+    color: var(--timeline-line) !important;
+}
+
+.resume-timeline::before,
+.resume-timeline-item::before {
+    border-color: var(--timeline-line) !important;
+}
+
+.resume-timeline-item-header .resume-position-title {
+    color: var(--timeline-line) !important;
+}
+
+/* =====================================
+   BADGES
+===================================== */
+.badge.tech-badge {
+    color: #fff !important;
+}
+
+.bg-java { background: #b07219 !important; }
+.bg-spring { background: #6db33f !important; }
+.bg-mysql { background: #00758f !important; }
+
+.bg-react { background: #61dafb !important; color: #212529 !important; }
+.bg-http { background: #005c99 !important; }
+.bg-linux { background: #f8b500 !important; color: #212529 !important; }
+
+.bg-jwt { background: #fb015b !important; }
+.bg-docker { background: #0db7ed !important; }
+.bg-test { background: #4caf50 !important; }
+
+.bg-security { background: #607d8b !important; }
+.bg-cicd { background: #24292e !important; }
+.bg-obs { background: #ff5722 !important; }
+
+.bg-cloud { background: #03a9f4 !important; }
+.bg-sysdesign { background: #e91e63 !important; }
+.bg-git { background: #f05032 !important; }
+
+/* =====================================
+   ÍCONES
+===================================== */
+body.dark-mode .fa-container i {
+    color: #6f42c1 !important;
+}
+
+/* =====================================
+   BOTÕES HEADER
+===================================== */
+.header-actions {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    gap: 10px;
+    z-index: 999;
+}
+
+.btn-theme-toggle,
+.btn-lang-toggle {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-theme-toggle:hover,
+.btn-lang-toggle:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+body.dark-mode .btn-theme-toggle,
+body.dark-mode .btn-lang-toggle {
+    background: rgba(255,255,255,0.1);
+}
+
+#langTextHeader {
+    color: #ffffff !important;
+}
+
+/* =====================================
+   AJUSTES GERAIS
+===================================== */
+.resume-header .row .col .row {
+    align-items: flex-start;
+}
+
+.secondary-info {
+    padding-top: 40px;
+}
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+/* NOTEBOOK */
+@media (max-width: 1366px) {
+    .resume-wrapper-inner {
+        width: 95%;
+    }
+
+    .resume-body {
+        padding: 2.5rem !important;
+    }
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .col-lg-9,
+    .col-lg-3 {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+
+    .resume-body {
+        padding: 2rem !important;
+    }
+
+    .resume-header .row {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .secondary-info {
+        padding-top: 15px;
+    }
+}
+
+/* TABLET PEQUENO */
+@media (max-width: 900px) {
+    .resume-body {
+        padding: 1.8rem !important;
+    }
+
+    h1.name {
+        font-size: 1.8rem;
+    }
+
+    .resume-section-title {
+        text-align: center;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .resume-wrapper-inner {
+        margin: 5px;
+    }
+
+    .resume-body {
+        padding: 1.5rem !important;
+    }
+
+    .resume-picture-holder {
+        margin-bottom: 15px;
+    }
+
+    .resume-timeline::before {
+        left: 8px !important;
+    }
+
+    .resume-timeline-item {
+        padding-left: 20px !important;
+    }
+
+    .header-actions {
+        top: 10px;
+        right: 10px;
+    }
+}
+
+/* MOBILE MÉDIO */
+@media (max-width: 600px) {
+    .resume-body {
+        padding: 1.2rem !important;
+    }
+
+    h1.name {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+/* MOBILE PEQUENO */
+@media (max-width: 480px) {
+    .resume-body {
+        padding: 1rem !important;
+    }
+
+    h1.name {
+        font-size: 1.2rem;
+    }
+
+    .resume-section-title {
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    ul {
+        padding-left: 16px;
+    }
+
+    .header-actions {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+/* ULTRA PEQUENO */
+@media (max-width: 360px) {
+    body {
+        font-size: 13px;
+    }
+
+    h1.name {
+        font-size: 1rem;
+    }
+
+    .resume-body {
+        padding: 0.8rem !important;
+    }
+
+    .btn-theme-toggle,
+    .btn-lang-toggle {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* 320px */
+@media (max-width: 320px) {
+    .resume-body {
+        padding: 0.7rem !important;
+    }
+
+    .resume-wrapper-inner {
+        margin: 3px;
+    }
+
+    h1.name {
+        font-size: 0.95rem;
+    }
+
+    .title {
+        font-size: 0.8rem;
+    }
+}
+
+/* ================================
+   FIX HEADER RESPONSIVO (CRÍTICO)
+   centraliza tudo em telas pequenas e deitadas
+================================= */
+
+/* aplica em qualquer tela até tablet */
+@media (max-width: 1024px) {
+
+  .resume-header .row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .resume-picture-holder {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    margin-bottom: 15px;
+  }
+
+  .resume-picture-holder img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+  }
+
+  .primary-info,
+  .secondary-info {
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  .secondary-info ul {
+    justify-content: center !important;
+  }
+
+  .resume-social {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ================================
+   LANDSCAPE (celular deitado)
+   MUITO IMPORTANTE PRA NÃO QUEBRAR
+================================= */
+@media (max-height: 500px) and (orientation: landscape) {
+
+  .resume-header {
+    padding: 10px 0 !important;
+  }
+
+  .resume-header .row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .resume-picture-holder {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+
+  .resume-picture-holder img {
+    width: 90px;
+    height: 90px;
+  }
+
+  h1.name {
+    font-size: 1.1rem !important;
+  }
+
+  .title {
+    font-size: 0.85rem !important;
+  }
+
+  .secondary-info {
+    padding-top: 10px !important;
+  }
+
+  .resume-social {
+    align-items: center !important;
+  }
+}
+
+/* ================================
+   TABLET LANDSCAPE FORÇADO
+================================= */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+
+  .resume-header .row {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .resume-picture-holder {
+    margin-bottom: 12px;
+  }
+}
+
